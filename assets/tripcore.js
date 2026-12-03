@@ -12,7 +12,7 @@
   'use strict';
   function key(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
   function n(v) { var x = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(x) ? x : 0; }
-  function r2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+  function r2(x) { return Math.round((+x + Number.EPSILON) * 100) / 100; }
   function pad(x) { return String(x).padStart(2, '0'); }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function parse(s) { var p = String(s || '').split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
