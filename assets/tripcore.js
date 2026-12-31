@@ -63,7 +63,7 @@
   /* months between two dates, counted from the 1st of the first month to the end of the last (at least 1): used for the monthly fixed cost */
   function months(from, to) {
     var a = parse(from), b = parse(to); if (!a || !b || b < a) return 0;
-    return Math.max(1, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + (b.getDate() >= a.getDate() ? 1 : 0));
+    return (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth() + 1;
   }
   /* profit statement of one vehicle for a period: trips, costs outside trips, fixed monthly cost, net profit */
   function vehicleReport(docs, who, reg, from, to) {
